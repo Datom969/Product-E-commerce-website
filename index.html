@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en" class="box-border">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--displays site properly based on user's device-->
+  <link href='https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&family=Overpass:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap' rel="stylesheet"  ;>
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="output.css">
+  <title>Frontend Mentor | E-commerce product page</title>
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body class="w-full max-w-full antialiased m-0 p-0 h-auto font-kumbh">
+
+  <!--Navigation -->
+  <nav class="flex items-center justify-between px-4 py-8 md:px-8 border-b-2 border-lightgray w-full lg:mb-[3rem] lg:px-[5rem]">
+
+    <!-- Left: Logo + Menu Toggle -->
+    <div class="flex gap-4">
+      <!-- Mobile menu icon -->
+      <button id="menu-toggle" class="lg:hidden">
+        <img src="./images/icon-menu.svg" alt="menu" class="h-4 w-6">
+      </button>
+
+      <!-- Logo -->
+      <img src="./images/logo.svg" alt="logo">
+    </div>
+
+    <!-- Center: Desktop nav links -->
+    <ul class="hidden lg:flex items-center lg:gap-8 lg:ml-4 text-gray-700 font-medium hover:text-black">
+      <li><a href="#" class="lg:hover:underline underline-offset-46 lg:hover:decoration-orange lg:hover:ease-linear duration-150">Collections</a></li>
+      <li><a href="#" class="lg:hover:underline underline-offset-46 lg:hover:decoration-orange lg:hover:ease-linear duration-150">Men</a></li>
+      <li><a href="#" class="lg:hover:underline underline-offset-46 lg:hover:decoration-orange lg:hover:ease-linear duration-150">Women</a></li>
+      <li><a href="#" class="lg:hover:underline underline-offset-46 lg:hover:decoration-orange lg:hover:ease-linear duration-150">About</a></li>
+      <li><a href="#" class="lg:hover:underline underline-offset-46 lg:hover:decoration-orange lg:hover:ease-linear duration-150">Contact</a></li>
+    </ul>
+
+    <!-- Right: Cart + Avatar -->
+    <div class="flex items-center gap-6">
+      <!-- Cart -->
+      <div class="relative">
+        <button id="cart-btn" class="relative lg:ml-[15rem]">
+          <img src="./images/icon-cart.svg" alt="cart" class="h-6 w-6">
+          <!-- Cart counter badge -->
+          <span id="cart-count"
+                class="hidden absolute -top-2 -right-2 bg-orange-500 text-white text-xs font-bold px-1.5 rounded-full content-center">
+            0
+          </span>
+        </button>
+
+        <!-- Cart dropdown -->
+         <div>
+        <div id="cart-dropdown"
+             class="hidden mt-4 px-2 w-[90vw] h-[41vh] lg:w-[25vw] bg-white absolute z-1 top-16 -right-21 shadow-2xl shadow-blueGray lg:left-auto lg:-right-24 md:-right-50 lg:translate-x-0 lg:mt-0 border-t-2 border-lightgray rounded-xl">
+        <div class="px-4 py-3 h-[8vh] border-b-2 border-lightgray w-auto pl-4 font-bold">Cart</div>
+      <div id="cartContainer"></div>
+
+      <div class="flex justify-center">
+      <button id="checkoutBtn" class="hidden w-[80vw] mt-4 h-12 rounded-md lg:w-[90%] font-bold bg-orange">Checkout</button></div>
+</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar -->
+      <img src="./images/image-avatar.png" alt="avatar"
+           class="h-10 w-10 rounded-full border border-transparent hover:border-orange-500 cursor-pointer">
+    </div>
+  </nav>
+
+  <!-- Mobile/Tablet Drawer Menu -->
+  <div id="mobile-menu"
+       class="fixed top-0 left-0 h-screen w-[70%] bg-white shadow-lg z-50 transform -translate-x-full transition-transform duration-300 ease-in-out lg:hidden">
+    <div class="flex justify-end p-4">
+      <button id="menu-close">
+        <img src="./images/icon-close.svg" alt="close" class="h-5 w-5">
+      </button>
+    </div>
+    <ul class="flex flex-col gap-6 p-6 font-bold text-gray-800">
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Men</a></li>
+      <li><a href="#">Women</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+  
+  <main class="mainContainer flex flex-col items-start justify-center w-full max-w-full mx-auto lg:flex-row lg:justify-between lg:items-center lg:mt-6 lg:w-[90vw] lg:mx-12 lg:gap-[4rem]">
+    <card>
+  
+    <img src="./images/image-product-1.jpg" alt="product1" id="display-img" class="w-full max-w-full lg:mt-8 lg:w-[30vw] lg:h-[25rem] lg:mx-16 lg:rounded-2xl transition-opacity duration-500 opacity-100 z-0">
+  
+    <div class="lg:hidden flex justify-between items-center transform -translate-y-[15rem] w-[100vw] z-10 p-2"><div class="flex justify-center items-center bg-white rounded-full h-[5rem] w-[5rem]" id="previous"><img alt="previous" class="w-5 h-5" src="./images/icon-previous.svg"></div><div class=" flex justify-center items-center bg-white rounded-full h-[5rem] w-[5rem]" id="next"> <img alt="next" src="./images/icon-next.svg"  class="w-5 h-5"></div>
+
+  </div>
+ 
+    <div class="hidden lg:flex lg:justify-around lg:items-center lg:w-[6vw] ml-[4rem] mt-8 gap-6">
+    <img src="./images/image-product-thumbnail.jpg" alt="thumbnail" class=" thumbnail rounded-xl active:border-2 border-orange active:opacity-50" data-large= "./images/image-product-1.jpg">
+    <img src="./images/image-product-2-thumbnail.jpg" alt="thumbnail" class=" thumbnail rounded-xl active:border-2 border-orange active:opacity-50" data-large= "./images/image-product-2.jpg">
+    <img src="./images/image-product-3-thumbnail.jpg" alt="thumbnail" class=" thumbnail rounded-xl active:border-2 border-orange active:opacity-50" data-large="./images/image-product-3.jpg">
+    <img src="./images/image-product-4.jpg" alt="thumbnail" class=" thumbnail rounded-xl active:border-2 border-orange active:opacity-50" data-large="./images/image-product-4.jpg">
+</div>
+</card>
+<section class=" -mt-[2rem] mx-6 lg:mt-[2rem] w-[90vw] px-2 lg:w-[30vw]">
+  <p class="uppercase mb-2 text-[12px] text-gray-600 font-bold ">sneaker company</p>
+  <h2 class="text-3xl lg:text-4xl font-bold">Fall Limited Edition Sneakers</h2>
+  <p class="mt-8 text-sm text-gray-700">
+  These low-profile sneakers are your perfect casual wear companion. Featuring a 
+  durable rubber outer sole, they’ll withstand everything the weather can offer.</p>
+      
+  <div class="flex font-bold justify-between items-center lg:flex-col lg:items-center lg:w-[28vw] lg:-mt-3 lg:-ml-[6.8rem]">
+    <div class="flex justify-center items-center"><p class="mt-5 mr-3 text-2xl">$125.00 </p><banner class="bg-black text-white rounded-[5px] text-[12px] text-center h-5 w-10 mt-6">50%</banner></div>
+  <p class="line-through text-gray-600 font-bold text-sm mt-2 md:-ml-[5.5rem]">$250.00</p>
+  </div> 
+
+  <div class=" w-[96%] flex flex-col lg:flex-row lg:gap-4 lg:mt-12 lg:h-[5rem]">
+  <div class="mb-4 flex justify-between items-center mt-4 p-4 bg-lightgray rounded-xl lg:w-[10vw]">
+  <img src="./images/icon-minus.svg" alt="minus" id="minus"><span id="item-number">0</span><img src="./images/icon-plus.svg" alt="plus" id="plus">
+  </div>
+  <button class="mb-4 flex justify-center items-center mt-4 p-4 bg-orange font-bold rounded-xl lg:w-[18vw] gap-2" id="addCart"><img src="./images/icon-cart.svg"> Add to cart</button>
+  </div>
+</section>
+  </main>
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">Mustapha Wasiu</a>.
+  </div>
+  <script src="product.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<div class="flex justify-end">
+      <div class="relative"> 
+        <div class=" hidden absolute -right-3 -top-3 rounded-full bg-orange text-white w-5 h-5 text-center text-[11px]" id="myCartItem"></div>
+      <img src="./images/icon-cart.svg" alt="cart-icon"  id="cart" class=" w-6 h-6 lg:ml-[15rem]"></div> 
+    
+
+      <!--Hidden Cart Area-
+      <aside  id="cartArea"  class="hidden mt-4 px-2 w-[95vw] h-[41vh] lg:w-[25vw] bg-white absolute z-1 top-25 shadow-2xl shadow-blueGray lg:right-15 lg:mt-0  border-t-2 border-lightgray rounded-xl">
+        <div class=" flex justify-start items-center h-[8vh] border-b-2 border-lightgray w-auto pl-4">Cart</div>
+      <div id="cartContainer"></div>
+      <div class="not-[lg]:flex justify-center">
+      <button id="checkoutBtn" class="hidden w-[90vw] mt-4 h-12 rounded-[5px] lg:w-[90%] font-bold bg-orange lg:ml-4">Checkout</button></div>
+      </aside>
+      <!--           Avartar       --
+       <img src="./images/image-avatar.png" class="w-12 h-12 mr-6 -ml-10 hover:border-2 border-orange rounded-full" alt="avatar">
+       </div>
+    </nav>
+  </header>
+  <main class="mainContainer">
+    <card>
+  
+    <img src="./images/image-product-1.jpg" alt="product1" id="display-img" class=" lg:mt-8 lg:w-[30vw] lg:h-[25rem] lg:mx-16 lg:rounded-2xl transition-opacity duration-500 opacity-100 z-0">
+  
+    <div class="lg:hidden flex justify-between items-center transform -translate-y-[15rem] w-[100vw] z-10 pl-4"><div class="flex justify-center items-center bg-white rounded-full h-[5rem] w-[5rem]" id="previous"><img alt="previous" class="w-5 h-5" src="./images/icon-previous.svg"></div><div class=" flex justify-center items-center bg-white rounded-full h-[5rem] w-[5rem]" id="next"> <img alt="next" src="./images/icon-next.svg"  class="w-5 h-5"></div>
+  </div>
+    
+    <!--<img src="./images/image-product-2.jpg" alt="product2" class="produ topct">
+    <img src="./images/image-product-3.jpg" alt="product3"  class="product">
+    <img src="./images/image-product-4.jpg"  alt="product4" class="product">--
+
+    <div class="hidden lg:flex lg:justify-around lg:items-center lg:w-[6vw] ml-[4rem] mt-8 gap-6">
+    <img src="./images/image-product-thumbnail.jpg" alt="thumbnail" class="thumbnail" data-large= "./images/image-product-1.jpg">
+    <img src="./images/image-product-2-thumbnail.jpg" alt="thumbnail" class="thumbnail" data-large= "./images/image-product-2.jpg">
+    <img src="./images/image-product-3-thumbnail.jpg" alt="thumbnail" class="thumbnail" data-large="./images/image-product-3.jpg">
+    <img src="./images/image-product-4.jpg" alt="thumbnail" class="thumbnail" data-large="./images/image-product-4.jpg">
+</div>
+</card>
+<section class=" -mt-[2rem] mx-6 lg:mt-[2rem] w-[90vw] px-2 lg:w-[30vw]">
+  <p class="uppercase mb-2 text-[12px] text-gray-600 font-bold ">sneaker company</p>
+  <h2 class="text-3xl lg:text-4xl font-bold">Fall Limited Edition Sneakers</h2>
+  <p class="mt-8 text-sm text-gray-700">
+  These low-profile sneakers are your perfect casual wear companion. Featuring a 
+  durable rubber outer sole, they’ll withstand everything the weather can offer.</p>
+      
+  <div class="flex font-bold justify-between items-center lg:flex-col lg:items-center lg:w-[28vw] lg:-mt-3 md:-ml-[6.8rem]">
+    <div class="flex justify-center items-center"><p class="mt-5 mr-3 text-2xl">$125.00 </p><banner class="bg-black text-white rounded-[5px] text-[12px] text-center h-5 w-10 mt-6">50%</banner></div>
+  <p class="line-through text-gray-600 font-bold text-sm mt-2 md:-ml-[5.5rem]">$250.00</p>
+  </div> 
+
+  <div class=" w-[90vw] flex flex-col lg:flex-row lg:gap-4 lg:mt-12 lg:h-[5rem]">
+  <div class="mb-4 flex justify-between items-center mt-4 p-4 bg-lightgray rounded-xl md:w-[10vw]">
+  <img src="./images/icon-minus.svg" alt="minus" id="minus"><span id="item-number">0</span><img src="./images/icon-plus.svg" alt="plus" id="plus">
+  </div>
+  <button class="mb-4 flex justify-center items-center mt-4 p-4 bg-orange font-bold rounded-xl md:w-[18vw]" id="addCart"><img src="./images/icon-cart.svg" class="mr-4" > Add to cart</button>
+  </div>
+</section>
+  </main>
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">Mustapha Wasiu</a>.
+  </div>
+  <script src="product.js"></script>
+</body>
+</html>

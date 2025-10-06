@@ -1,0 +1,21 @@
+
+@import "tailwindcss";
+
+.list {
+    @apply lg:hover:underline underline-offset-46 lg:hover:decoration-orange lg:hover:ease-linear duration-150;
+}
+
+.thumbnail {
+    @apply rounded-xl active:border-2 border-orange active:opacity-50;
+}
+.mainContainer {
+    @apply flex flex-col lg:flex-row lg:justify-between lg:items-center lg:mt-6 lg:w-[80vw] lg:mx-12;
+}
+html {
+    overflow-x: hidden;
+}
+
+
+@config "./tailwind.config.cjs"
+
+
